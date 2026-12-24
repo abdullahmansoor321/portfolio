@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local research and verification output
+.astro/
+dist/
+portfolio-agent-pack/
+test-results/
+.playwright-cli/

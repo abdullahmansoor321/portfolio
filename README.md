@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Abdullah Mansoor’s portfolio
 
-## Getting Started
+A GitHub-inspired portfolio for software engineering work. The site presents a profile, technology stack, project case studies, experience and education.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Verify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+With the production server running on port 3210, run `npm test` in another terminal. Set `PORTFOLIO_URL` to test a different address. The browser tests require Google Chrome and check desktop, tablet, mobile, project search, filtering, dialogs, deep links and accessibility.
 
-To learn more about Next.js, take a look at the following resources:
+## Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/data/profile.js` contains contact details, roles and education.
+- `src/data/projects.js` contains project summaries, repositories, stacks and engineering decisions.
+- `src/data/paths.js` contains the steps for each project walkthrough.
+- `src/data/portfolio.js` adds project context and categories.
+- `src/data/deployments.js` accepts optional HTTPS deployment URLs keyed by project ID. No live links are shown until a URL is configured.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Repository links point to public GitHub repositories. ActorDB has no verified public repository at its previously listed URL, so its case study marks the source unavailable.
 
-## Deploy on Vercel
+## Implementation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js prerenders the page. React handles navigation and project browsing. CSS provides responsive layouts, local variable fonts and reduced-motion support. The profile avatar is from the public GitHub profile of `abdullahmansoor321`.
