@@ -1,6 +1,6 @@
 # Abdullah Mansoor’s portfolio
 
-A GitHub-inspired portfolio for software engineering work. The site presents a profile, technology stack, project case studies, experience and education.
+A GitHub-inspired profile with a résumé-aligned overview, interactive technology sculpture and seven project case studies.
 
 ## Run locally
 
@@ -19,18 +19,17 @@ npm run build
 npm run start
 ```
 
-With the production server running on port 3210, run `npm test` in another terminal. Set `PORTFOLIO_URL` to test a different address. The browser tests require Google Chrome and check desktop, tablet, mobile, project search, filtering, dialogs, deep links and accessibility.
+With the production server running, use `PORTFOLIO_URL=http://localhost:3000 npm run test:browser` in a second terminal. The browser tests require Chrome.
 
-## Content
+## Content and visuals
 
-- `src/data/profile.js` contains contact details, roles and education.
-- `src/data/projects.js` contains project summaries, repositories, stacks and engineering decisions.
-- `src/data/paths.js` contains the steps for each project walkthrough.
-- `src/data/portfolio.js` adds project context and categories.
-- `src/data/deployments.js` accepts optional HTTPS deployment URLs keyed by project ID. No live links are shown until a URL is configured.
+- `src/data/profile.js` holds the profile, skills and experience.
+- `src/data/projects.js` holds project descriptions, contributions, decisions and walkthroughs.
+- `src/data/architectures.js` defines the components and connections in each hand-drawn system diagram.
+- `src/data/deployments.js` accepts optional verified HTTPS deployment URLs by project ID.
+- `public/resume.pdf` is the latest résumé export, with the phone number omitted.
+- `public/abdullah-avatar.webp` is the optimized original portfolio illustration.
 
-Repository links point to public GitHub repositories. ActorDB has no verified public repository at its previously listed URL, so its case study marks the source unavailable.
+The case studies link to public repositories where available. ActorDB’s previously listed repository could not be verified as public. Its case study identifies the team contribution and shows the source as unavailable.
 
-## Implementation
-
-Next.js prerenders the page. React handles navigation and project browsing. CSS provides responsive layouts, local variable fonts and reduced-motion support. The profile avatar is from the public GitHub profile of `abdullahmansoor321`.
+The technology sculpture uses CSS 3D transforms. Motion pauses offscreen and respects reduced-motion preferences. System diagrams use hand-lettered SVG paths and remain available as text captions and walkthroughs.

@@ -1,0 +1,138 @@
+/* Technology objects */
+.skill-explorer { margin-top: 18px; }
+.skill-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.skill-controls button, .motion-toggle {
+  font: 550 12px/1.4 var(--body);
+  color: var(--muted);
+  background: #161b22;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.skill-controls button[aria-pressed="true"] { color: var(--text); border-color: #5286bb; background: #1b3047; }
+.skill-controls button:hover, .motion-toggle:hover { color: var(--text); border-color: var(--blue); }
+.skill-stage {
+  --w: clamp(90px, 17vw, 148px);
+  --h: 64px;
+  position: relative;
+  height: clamp(236px, 27vw, 300px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 47% 52%, #1c3450 0%, #101d2c 47%, #0b131e 100%);
+}
+.stage-grid {
+  position: absolute;
+  inset: -45%;
+  background-image: linear-gradient(#6ca4d21c 1px, transparent 1px), linear-gradient(90deg, #6ca4d21c 1px, transparent 1px);
+  background-size: 28px 28px;
+  transform: perspective(420px) rotateX(53deg) rotateZ(-16deg) translateY(30%);
+  mask-image: radial-gradient(ellipse, #000 10%, transparent 70%);
+}
+.stage-objects { position: absolute; inset: 0; perspective: 850px; transform-style: preserve-3d; }
+.skill-block { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: translate(-50%, -50%); }
+.block-float { width: 100%; height: 100%; transform-style: preserve-3d; animation: float-block 6s ease-in-out infinite; animation-delay: var(--delay); animation-play-state: paused; }
+.skill-stage[data-visible="true"][data-paused="false"] .block-float { animation-play-state: running; }
+.block-solid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-22deg + var(--tilt-x, 0deg))) rotateY(calc(-32deg + var(--tilt-y, 0deg))) rotateZ(-3deg);
+  transition: transform 160ms ease-out;
+}
+.block-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backface-visibility: hidden;
+  border: 1px solid #86baff76;
+}
+.block-face.front, .block-face.back { width: var(--w); height: var(--h); }
+.block-face.front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translate(-50%,-50%) translateZ(calc(var(--depth) / 2));
+  background: linear-gradient(145deg, #315d86, #19344f);
+  color: #e1f1ff;
+  font: 650 clamp(12px, 1.3vw, 16px)/1.15 var(--display);
+  text-align: center;
+  padding: 4px;
+  box-shadow: inset 0 1px 1px #b9dcff60;
+}
+.block-mark { width: 20px; height: 20px; flex: 0 0 20px; color: #c4e3ff; }
+.skill-block::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  right: -10%;
+  bottom: -36px;
+  height: 18px;
+  background: radial-gradient(ellipse, #030a15b3, transparent 70%);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.block-face.back { transform: translate(-50%,-50%) translateZ(calc(var(--depth) / -2)) rotateY(180deg); background: #132b42; }
+.block-face.top, .block-face.bottom { width: var(--w); height: var(--depth); }
+.block-face.top { transform: translate(-50%,-50%) translateY(calc(var(--h) / -2)) rotateX(90deg); background: linear-gradient(100deg,#659bc9,#38688e); }
+.block-face.bottom { transform: translate(-50%,-50%) translateY(calc(var(--h) / 2)) rotateX(-90deg); background: #102b40; }
+.block-face.right, .block-face.left { width: var(--depth); height: var(--h); }
+.block-face.right { transform: translate(-50%,-50%) translateX(calc(var(--w) / 2)) rotateY(90deg); background: #20435f; }
+.block-face.left { transform: translate(-50%,-50%) translateX(calc(var(--w) / -2)) rotateY(-90deg); background: #183650; }
+.block-1 .front, .block-3 .front { background: linear-gradient(145deg,#594982,#30284b); border-color: #a99bdd85; }
+.block-1 .top, .block-3 .top { background: linear-gradient(100deg,#8775b6,#524372); }
+.block-1 .right, .block-3 .right { background: #35294e; }
+.palette-2 .block-1 .front, .palette-3 .block-1 .front, .palette-5 .block-1 .front { background: linear-gradient(145deg,#286454,#173e36); }
+.palette-2 .block-1 .top, .palette-3 .block-1 .top, .palette-5 .block-1 .top { background: #4c967f; }
+.motion-toggle { position: absolute; right: 9px; bottom: 9px; font-size: 11px; background: #101b29e8; }
+@keyframes float-block {
+  0%, 100% { transform: translate3d(0,0,0) rotateY(-2deg); }
+  50% { transform: translate3d(0,-12px,12px) rotateY(3deg); }
+}
+.skill-description { padding: 14px 0 0; }
+.skill-description h3 { font-size: 17px; }
+.skill-description p { color: var(--muted); font-size: 14px; margin: 4px 0 9px; }
+.skill-description .tags span { color: #a5d0ff; background: #14263d; border: 0; }
+
+/* Project architecture sketches */
+.system-sketch {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #435363;
+  border-radius: 8px;
+  background-color: #17212b;
+  background-image: radial-gradient(#9ab5cc32 .8px, transparent .8px);
+  background-size: 15px 15px;
+}
+.sketch-scroll { overflow-x: auto; }
+.system-sketch svg { display: block; width: 100%; min-width: 480px; height: auto; color: #a7d1fa; }
+.sketch-box { fill: #1a2a38; stroke: #a7d1fa; stroke-width: 1.55; stroke-linejoin: round; }
+.sketch-echo { fill: none; stroke: #a7d1fa; stroke-width: .85; opacity: .65; }
+.sketch-edges { color: #83b9ea; }
+.sketch-note { fill: #bbcbda; font: 11px var(--mono); }
+.system-sketch figcaption { color: #bccbdb; font-size: 13px; line-height: 1.55; padding: 8px 4px 0; }
+.experience-work { color: var(--muted); padding-left: 19px; margin: 10px 0 13px; font-size: 14px; }
+.experience-work li { margin-bottom: 5px; }
+.timeline-item .tags span { font-size: 11px; }
+@media (max-width: 700px) {
+  .skill-stage { --w: clamp(78px, 24vw, 105px); --h: 43px; height: 225px; }
+  .block-face.front { font-size: 12px; gap: 3px; }
+  .block-mark { width: 14px; height: 14px; flex-basis: 14px; }
+  .skill-controls button { padding: 6px 8px; }
+  .motion-toggle { font-size: 10px; padding: 4px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block-float { animation: none; }
+  .block-solid { transition: none; }
+  .motion-toggle { display: none; }
+}
+
+
+/* Keep the full illustrated portrait visible. */
+.profile-avatar { border-radius: 14px; }
+.profile-avatar img { border-radius: 13px; }
+.sketch-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

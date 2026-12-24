@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./visuals.css";
 
 export const metadata = {
   title: "Abdullah Mansoor | Software Engineer",

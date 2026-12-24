@@ -1,7 +1,7 @@
 import PortfolioUI from "@/components/PortfolioUI";
-import { profile, roles, education } from "@/data/profile";
-import { projects } from "@/data/portfolio";
+import { profile, roles, education, summary, groups } from "@/data/profile";
+import { projects } from "@/data/projects";
 
 export default function Home() {
-  return <PortfolioUI profile={profile} roles={roles} education={education} projects={projects} />;
+  return <PortfolioUI profile={profile} roles={roles} education={education} projects={projects} summary={summary} groups={groups} />;
 }

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { liveUrl } from "@/data/deployments";
+import SkillSculpture from "./SkillSculpture";
+import SystemSketch from "./SystemSketch";
 import { useEffect, useRef, useState } from "react";
 
 const groups = [
@@ -61,10 +63,10 @@ function SectionTitle({ title, description }) {
 
 function ProfileSidebar({ profile }) {
   return <aside className="profile-sidebar" aria-label="Profile">
-    <div className="profile-avatar"><Image src="/github-avatar.webp" width={520} height={520} unoptimized priority alt="Abdullah Mansoor’s GitHub profile avatar" sizes="(max-width: 700px) 128px, 260px"/></div>
+    <div className="profile-avatar"><Image src={profile.avatar} width={640} height={640} unoptimized priority alt="Illustrated portrait of Abdullah Mansoor"/></div>
     <h1>Abdullah Mansoor</h1>
     <p className="profile-handle">abdullahmansoor321</p>
-    <p className="profile-bio">Computer Systems Engineer building full-stack applications and applied AI tools.</p>
+    <p className="profile-bio">{profile.role} working across full-stack applications, software architecture and applied AI.</p>
     <a href={profile.resume} download className="button profile-resume"><Icon name="download" size={16}/> Download résumé</a>
     <div className="profile-meta">
       <span><Icon name="pin" size={16}/> Karachi, Pakistan</span>
@@ -93,6 +95,8 @@ function ProjectDialog({ project, onClose }) {
         <div className="case-meta"><span><strong>Role</strong> {project.role}</span>{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer" className="button primary"><Icon name="github"/> View source <Icon name="arrow" size={14}/></a> : <span>Source unavailable</span>}{liveUrl(project.id) && <a className="button" href={liveUrl(project.id)} target="_blank" rel="noreferrer">Live site <Icon name="arrow" size={14}/></a>}</div>
         <section><h3>The problem</h3><p>{project.problem}</p></section>
         <section><h3>Approach</h3><p>{project.approach}</p></section>
+        <section><h3>My contribution</h3><p>{project.contribution}</p></section>
+        <section><h3>System design</h3><SystemSketch id={project.id} title={project.title}/></section>
         {project.steps?.length > 0 && <section><h3>How it works</h3>
           <ol className="flow">{project.steps.map(([label, description], i) => <li key={label}><span className="flow-number">{String(i+1).padStart(2,"0")}</span><div><strong>{label}</strong><p>{description}</p></div></li>)}</ol>
         </section>}
@@ -154,7 +158,7 @@ function ProjectBrowser({ projects }) {
   </>;
 }
 
-export default function PortfolioUI({ profile, roles, education, projects }) {
+export default function PortfolioUI({ profile, roles, education, projects, summary, groups }) {
   return <>
     <a className="skip-link" href="#about">Skip to content</a>
     <Header profile={profile}/>
@@ -165,10 +169,10 @@ export default function PortfolioUI({ profile, roles, education, projects }) {
           <div className="readme-bar"><Icon name="code" size={17}/><span>abdullahmansoor321 / <strong>README.md</strong></span></div>
           <div className="readme-body">
             <h2>About me</h2>
-            <p>I’m Abdullah, a Computer Systems Engineering graduate from NED University in Karachi. I work across web application development, data modeling and applied machine learning.</p>
-            <p>I’ve built an internal HR system, contributed to a multimodal video search project and developed tools for publishing, messaging and team knowledge.</p>
+            <p>{summary}</p>
+            <p>At ARYTECH, I developed an internal HR management system from its database design through cloud deployment. I also contributed to ActorDB’s video analysis pipeline and now work on frontend and backend assignments at ITS.</p>
             <h2 id="stack">Technology stack</h2>
-            <div className="readme-stack">{groups.map(([title, items]) => <div key={title}><h3>{title}</h3><div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div>
+            <SkillSculpture groups={groups}/>
           </div>
         </section>
         <section id="projects" className="content-section">
@@ -177,8 +181,11 @@ export default function PortfolioUI({ profile, roles, education, projects }) {
         </section>
         <section id="experience" className="content-section">
           <SectionTitle title="Experience"/>
-          <div className="timeline">{roles.map(([period, company, role, description]) => <article className="timeline-item" key={company}>
-            <div className="timeline-date">{period}</div><div><h3>{role}</h3><div className="company">{company}</div><p>{description}</p></div>
+          <div className="timeline">{roles.map(({period, company, team, role, intro, work, stack}) => <article className="timeline-item" key={company}>
+            <div className="timeline-date">{period}</div><div><h3>{role}</h3><div className="company">{company}{team && ` · ${team}`}</div><p>{intro}</p>
+              <ul className="experience-work">{work.map(item => <li key={item}>{item}</li>)}</ul>
+              <div className="tags">{stack.map(item => <span key={item}>{item}</span>)}</div>
+            </div>
           </article>)}</div>
         </section>
         <section id="education" className="content-section">
