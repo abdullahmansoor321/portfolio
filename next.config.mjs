@@ -1,6 +1,3 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  /* config options here */
-};
-
-export default nextConfig;
+const config = { devIndicators: false, poweredByHeader: false };
+export default config;

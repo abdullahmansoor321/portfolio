@@ -1,22 +1,30 @@
 import "./globals.css";
+import "./responsive.css";
+import Navbar from "@/components/Navbar";
+import Contact from "@/components/Contact";
+import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 
 export const metadata = {
-  title: "Abdullah Mansoor — Full-Stack Engineer & AI Systems Builder",
-  description: "Portfolio of Abdullah Mansoor — Computer Systems Engineer specializing in full-stack web applications and applied AI solutions. Based in Karachi, Pakistan.",
-  keywords: ["Abdullah Mansoor", "Full-Stack Developer", "AI Engineer", "React Developer", "Next.js", "Node.js", "NestJS", "Python", "Portfolio", "Karachi"],
-  authors: [{ name: "Abdullah Mansoor", url: "mailto:abdullahmansoor221@gmail.com" }],
-  openGraph: {
-    title: "Abdullah Mansoor — Full-Stack Engineer & AI Systems Builder",
-    description: "Computer Systems Engineer building full-stack applications and applied AI solutions.",
-    type: "website",
-    locale: "en_US",
+  title: {
+    default: profile.name + " — " + profile.role,
+    template: "%s · " + profile.name,
   },
+  description:
+    "Computer Systems Engineer in Karachi, building full-stack applications, backend services and applied AI systems. Explore my projects and experience.",
+  authors: [{ name: profile.name }],
 };
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <Navbar work={projects.map(({ id, title }) => ({ id, title }))} />
+        <main id="content">{children}</main>
+        <Contact />
+      </body>
     </html>
   );
 }
