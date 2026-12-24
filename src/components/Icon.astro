@@ -1,0 +1,15 @@
+---
+const paths={
+ up:"M12 20V4M4 12l8-8 8 8",down:"M12 4v16M4 12l8 8 8-8",out:"M5 19 19 5M5 5h14v14",
+ left:"M20 12H4m8-8-8 8 8 8",right:"M4 12h16m-8-8 8 8-8 8",
+ file:"M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h5",
+ grid:"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z",
+ list:"M3 5h18M3 12h18M3 19h18",plus:"M3 12h18M12 3v18",
+ copy:"M9 9h12v12H9zM15 6V3H3v12h3",close:"M5 5l14 14M5 19 19 5",
+ zoom:"M3 10V3h7M14 3h7v7m0 4v7h-7m-4 0H3v-7",
+ menu:"M2 8h20M2 16h20"
+}
+interface Props {name:keyof typeof paths;size?:number}
+const {name,size=18}=Astro.props
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]}/></svg>

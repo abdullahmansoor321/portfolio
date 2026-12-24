@@ -1,0 +1,50 @@
+---
+import Layout from '../../components/Layout.astro'
+import Media from '../../components/Media.astro'
+import Icon from '../../components/Icon.astro'
+import {projects,deployment,type Project} from '../../data/projects'
+import {profile} from '../../data/profile'
+export function getStaticPaths(){
+ return projects.map((project,i)=>({params:{id:project.id},props:{project,next:projects[(i+1)%projects.length]}}))
+}
+interface Props{project:Project; next:Project}
+const {project:p,next}=Astro.props
+const {live,embed}=deployment(p)
+---
+<Layout title={p.title+' — '+profile.name} description={p.summary}>
+<article class="frame case">
+<a class="back" href="/#work"><Icon name="left"/>All work</a>
+<h1>{p.title}</h1>
+<div class="case-head"><p>{p.summary}</p><div class="actions">
+<a class="pill black" href={p.repo} target="_blank" rel="noopener">Source code <Icon name="out"/></a>
+{live&&<a class="pill" href={live} target="_blank" rel="noopener noreferrer">Live site <Icon name="out"/></a>}
+</div></div>
+<Media project={p} detail/>
+<div class="caption"><span>{p.preview.credit}</span>
+<a class="enlarge" href={'/projects/'+p.preview.image+'.webp'}>Enlarge <Icon name="zoom" size={15}/></a></div>
+{p.id==='cipher-chat'&&<p class="note">The interface includes an E2E label. The source confirms authenticated sessions. End-to-end encryption is unverified.</p>}
+{embed&&<div id="live" data-url={embed}>
+<button class="pill">Load live preview</button>
+<span role="status"></span>
+</div>}
+<div class="breakdown"><aside><h2>My work</h2><p>{p.role}</p><h2>Built with</h2><p>{p.stack.join(' · ')}</p></aside>
+<div>{p.decisions.map(([title,description])=><section><h2>{title}</h2><p>{description}</p></section>)}</div></div>
+<a class="next" href={'/work/'+next.id+'/'}><small>Next project</small><h2>{next.title}</h2><Icon name="right" size={38}/></a>
+</article>
+<dialog aria-label="Full size preview"><form method="dialog"><button class="round black" aria-label="Close image"><Icon name="close"/></button></form>
+<img alt={p.preview.alt}/></dialog>
+</Layout>
+<script>
+import {initEmbed} from '../../preview'
+const anchor=document.querySelector<HTMLAnchorElement>('.enlarge')!
+const modal=document.querySelector('dialog')!
+anchor.onclick=e=>{
+ if(e.ctrlKey||e.metaKey)return
+ e.preventDefault()
+ modal.querySelector('img')!.src=anchor.href
+ modal.showModal()
+}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+const live=document.querySelector<HTMLElement>('#live')
+if(live)initEmbed(live)
+</script>

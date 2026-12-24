@@ -1,0 +1,44 @@
+---
+import {profile as p} from '../data/profile'
+import Icon from './Icon.astro'
+import '../styles/site.css'
+import font from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url'
+interface Props{title?:string;description?:string}
+const {title=p.name+" — "+p.role,description="Full-stack systems, backend engineering and applied AI. Explore Abdullah Mansoor’s work, from workforce management to multimodal search."}=Astro.props
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+<link rel="icon" href="/mark.svg"/><link rel="preload" as="font" type="font/woff2" href={font} crossorigin="anonymous"/>
+</head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame mast">
+<a class="brand" href="/" aria-label="Abdullah Mansoor home"><img src="/mark.svg" alt="" width="55" height="31"/></a>
+<nav id="navigation" aria-label="Primary"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href={p.github} target="_blank" rel="noopener">GitHub <Icon name="out" size={14}/></a></nav>
+<a href="#contact" class="pill black">Get in touch <Icon name="out" size={16}/></a>
+<button class="menu round" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><Icon name="menu"/></button>
+</header>
+<main id="main"><slot/></main>
+<footer id="contact"><div class="frame">
+<div class="contact-top"><h2>Get in touch<span>.</span></h2><a class="round" href="#top" aria-label="Back to top"><Icon name="up" size={24}/></a></div>
+<div class="email"><a href={'mailto:'+p.email}>{p.email}</a><button class="round" aria-label="Copy email"><Icon name="copy"/></button><small role="status"></small></div>
+<div class="end"><span>© {new Date().getFullYear()} {p.name}</span>
+{[['GitHub',p.github],['LinkedIn',p.linkedin],['Résumé',p.resume]].map(([label,url])=><a href={url} target="_blank" rel="noopener">{label}<Icon name="out" size={15}/></a>)}
+</div></div></footer>
+<script>
+const nav=document.querySelector('nav')!,button=document.querySelector<HTMLButtonElement>('.menu')!
+function menu(open:boolean){nav.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))}
+button.onclick=()=>{
+ const open=!nav.classList.contains('open')
+ menu(open)
+ if(open)nav.querySelector('a')!.focus()
+}
+document.addEventListener('focusin',e=>{
+ if(e.target!==button&&!nav.contains(e.target as Node))menu(false)
+})
+document.addEventListener('click',e=>{if(!button.contains(e.target as Node))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);button.focus()}})
+const copy=document.querySelector<HTMLButtonElement>('.email button')!,status=document.querySelector<HTMLElement>('.email small')!
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(document.querySelector('.email a')!.textContent!);status.textContent='Copied'}catch{status.textContent='Select the address to copy'}}
+</script></body></html>

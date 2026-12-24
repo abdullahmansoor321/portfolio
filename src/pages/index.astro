@@ -1,0 +1,78 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import Figure from '../components/Figure.astro'
+import Media from '../components/Media.astro'
+import {projects} from '../data/projects'
+import {profile,roles,education} from '../data/profile'
+// One column per month from Jan 2024 through the profile review in Dec 2026.
+const periods=roles.map(([period])=>period.split(' – ').map(value=>{
+ if(value==='Present')return 35
+ const date=new Date('1 '+value+' UTC')
+ return (date.getUTCFullYear()-2024)*12+date.getUTCMonth()
+}))
+const months=Array.from({length:36},(_,i)=>{
+ const index=periods.findIndex(([start,end])=>i>=start&&i<=end)
+ return index<0?undefined:index
+})
+---
+<Layout>
+<div class="frame">
+<section class="hero">
+<div class="intro">
+<p class="role">{profile.role}</p>
+<h1>Abdullah<br/>Mansoor<span>.</span></h1>
+<p class="lead">I build full-stack applications, backend systems and applied AI tools in Karachi, Pakistan.</p>
+<div class="actions"><a class="pill black" href="#work">Explore work <Icon name="down"/></a><a class="pill" href={profile.resume} target="_blank" rel="noopener"><Icon name="file" size={17}/>Résumé</a></div>
+</div>
+<Figure/>
+</section>
+<section id="work">
+<div class="section-head"><h2>Selected work<sup>({String(projects.length).padStart(2,'0')})</sup></h2>
+<div class="switch" role="group" aria-label="Project layout">
+<button aria-label="Grid view" aria-pressed="true"><Icon name="grid"/></button>
+<button aria-label="List view" aria-pressed="false"><Icon name="list"/></button>
+</div></div>
+<div class="gallery">{projects.map(project=>
+<a class="project" href={'/work/'+project.id+'/'}><Media project={project}/><div class="project-title"><h3>{project.title}</h3><p>{project.category}</p><span class="round"><Icon name="out"/></span></div></a>)}</div>
+</section>
+<section id="experience" class="split"><div class="side"><h2>Experience</h2>
+<div class="timeline" aria-hidden="true">{months.map(role=><i data-role={role}/>)}</div>
+<div class="tick" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span></div></div>
+<div>{roles.map(([time,name,role,note],i)=><details open={i===0}><summary><span class="date">{time}</span><strong>{name}</strong><span>{role}</span><Icon name="plus" size={21}/></summary><p>{note}</p></details>)}</div>
+</section>
+<section id="about" class="split"><div class="side"><h2>About me</h2><div class="location">{profile.location}<time></time></div><img src="/form-2-small.webp" alt="" loading="lazy" width="720" height="636" style="height:auto" /></div><div>
+<p class="statement">I’m a Computer Systems Engineer based in Karachi. I like working on the rules behind an interface.</p>
+<p>What happens when someone forgets to clock out? How do you keep a search inside one team’s workspace? I work from questions like these through data modeling, API design, the interface and deployment.</p>
+<h3>Engineering practice</h3>
+{[['Backend & data','TypeScript, Node.js, Express, NestJS, PostgreSQL and MongoDB','cohesance'],['Full-stack delivery','React, Next.js, Supabase, authentication and role-based access','bindery'],['Applied AI','Python, embeddings, semantic retrieval, computer vision and Docker','actordb']].map(([label,desc,id])=><a class="practice" href={'/work/'+id+'/'}><strong>{label} <Icon name="out" size={16}/></strong><span>{desc}</span></a>)}
+<h3>Education</h3>
+{education.map(([year,name,degree])=><div class="school"><span class="date">{year}</span><strong>{name}</strong><span>{degree}</span></div>)}
+</div></section>
+</div>
+</Layout>
+<style is:global>
+#experience:has(details:nth-child(1):is([open],:hover,:focus-within)) i[data-role="0"]{height:100%;background:var(--orange)}
+#experience:has(details:nth-child(2):is([open],:hover,:focus-within)) i[data-role="1"]{height:100%;background:var(--orange)}
+#experience:has(details:nth-child(3):is([open],:hover,:focus-within)) i[data-role="2"]{height:100%;background:var(--orange)}
+#experience:has(details:nth-child(4):is([open],:hover,:focus-within)) i[data-role="3"]{height:100%;background:var(--orange)}
+#experience:has(details:nth-child(5):is([open],:hover,:focus-within)) i[data-role="4"]{height:100%;background:var(--orange)}
+</style>
+<script>
+const clock=document.querySelector('time')!
+const format=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})
+function update(){clock.textContent=format.format(new Date())+' PKT'}
+update()
+setInterval(update,30000)
+const gallery=document.querySelector<HTMLElement>('.gallery')!
+const views=document.querySelectorAll<HTMLButtonElement>('.switch button')
+function setView(list:boolean){
+ gallery.classList.toggle('list',list)
+ views.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(list))))
+}
+views.forEach((b,i)=>b.onclick=()=>{
+ const apply=()=>setView(Boolean(i))
+ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(apply)
+ else apply()
+})
+</script>

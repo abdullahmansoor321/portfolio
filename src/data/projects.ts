@@ -42,7 +42,7 @@ export const projects:Project[]=[
  decisions:[
  ["Recognize a failure","A configurable monitor probes a health endpoint, distinguishing transport errors from an unhealthy HTTP response. Consecutive failures open an incident. Recovery closes it, preserving the failure window."],
  ["Separate monitoring from investigation","PostgreSQL stores incidents and investigation jobs. A worker claims pending work and can reclaim stale jobs. This keeps a slow investigation out of the probe loop and gives the dashboard a durable history."],
- ["Give the investigator evidence","The worker collects timestamped log entries around the incident and removes duplicates. An Agno agent uses Groq to suggest a probable cause and corrective steps. A person reviews the report and decides what to change."]
+ ["Give the investigator evidence","The worker collects timestamped log entries around the incident and keeps a bounded window so a long-running service doesn’t flood the prompt. An Agno agent uses Groq to suggest a probable cause and corrective steps. A person reviews the report and decides what to change."]
  ]
 },
 {
@@ -53,7 +53,7 @@ export const projects:Project[]=[
  role:"Database design, business rules and application",stack:["Next.js","TypeScript","Supabase","PostgreSQL","Edge Functions"],
  decisions:[
  ["Model authority separately","The directory connects employees to teams and job titles. Configurable reporting relationships describe who reports to whom, while role assignments control access to administrative actions."],
- ["Interpret the clock","Attendance depends on the applicable employee or team policy, core hours and calendar exceptions. Location and IP checks provide context for punches. Aggregating in Pakistan time keeps records near midnight on the correct workday."],
+ ["Interpret the clock","Attendance depends on the applicable employee or team policy, core hours and calendar exceptions. Aggregating in Pakistan time keeps records near midnight on the correct workday."],
  ["Correct a missed punch","An employee can request a missing entry and follow its status. Approval actions run through Supabase Edge Functions so the decision and its effect on attendance are handled outside the browser."]
  ]
 },
@@ -98,7 +98,7 @@ export const projects:Project[]=[
  summary:"A focused task manager that keeps priorities, due dates and overdue work in view.",
  role:"Full-stack application",stack:["React","Vite","Zustand","Express","MongoDB","Mongoose","JWT"],
  decisions:[
- ["Scope every list","The API reads the user from an authenticated cookie session. Task queries include the user ID alongside status filters and pagination so each view fetches only the relevant records. Tasks carry a category, priority and due date."],
+ ["Scope every list","The API reads the user from an authenticated cookie session. Task queries include the user ID alongside status filters and pagination so each view fetches only the relevant records. Compound indexes pair the owner with status or due date. Tasks also carry a category and priority."],
  ["Count beyond the visible page","Zustand holds the current page and summary data separately. A statistics endpoint counts pending, completed and overdue tasks across the account, so changing pages doesn’t change the progress figure."]
  ]
 }
