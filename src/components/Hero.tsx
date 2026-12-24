@@ -17,12 +17,15 @@ export default function Hero() {
           </h1>
           <p className="focusline">
             <span aria-hidden="true">&gt; </span>
-            <span className="roles">
+            <span className="roles" aria-hidden="true">
               <span>Full-stack engineering</span>
               <span>Backend architecture</span>
               <span>Applied AI systems</span>
             </span>
             <span className="caret" aria-hidden="true" />
+            <span className="sr-only">
+              Full-stack engineering, backend architecture and applied AI systems
+            </span>
           </p>
           <p className="introcopy">
             I build <strong>full-stack applications</strong> and{" "}

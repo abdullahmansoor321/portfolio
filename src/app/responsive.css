@@ -424,7 +424,7 @@ body:has(dialog[open]) {
     min-height: auto;
   }
   .herowrap {
-    padding: 112px 0 calc(77vw + 44px);
+    padding: 94px 0 calc(77vw + 42px);
   }
   .intro {
     width: 100%;
@@ -453,7 +453,7 @@ body:has(dialog[open]) {
     font-size: clamp(16px, 4.4vw, 20px);
   }
   .intro .actions {
-    margin: 23px 0 15px;
+    margin: 21px 0 13px;
   }
   .intro .social {
     gap: 10px;
@@ -816,7 +816,6 @@ body:has(dialog[open]) {
 }
 @keyframes emerge {
   from {
-    opacity: 0.3;
     translate: 0 26px;
   }
 }
@@ -852,6 +851,9 @@ body:has(dialog[open]) {
   }
   .scene:is(.paused, .offscreen) + .herowrap .roles > span {
     animation-play-state: paused;
+  }
+  .scene.paused + .herowrap .roles > span {
+    animation: none;
   }
   .scene.paused .painting {
     transform: scale(1.018);
@@ -901,7 +903,7 @@ body:has(dialog[open]) {
   dialog[open] {
     animation: arrive 0.43s var(--ease);
   }
-  .wire {
+  .blueprint.visible .wire {
     animation: trace 1.35s linear 3;
   }
   @supports (animation-timeline: scroll()) {

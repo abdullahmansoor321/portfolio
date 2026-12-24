@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   Layers,
@@ -107,6 +107,16 @@ const skills = [
 ];
 export default function Skills() {
   const [index, select] = useState(0);
+  const blueprint = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = blueprint.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => panel.classList.toggle("visible", entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
   const current = skills[index];
   return (
     <section className="chapter wrap" id="skills">
@@ -128,7 +138,7 @@ export default function Skills() {
             </button>
           ))}
         </div>
-        <div className="blueprint" aria-live="polite">
+        <div className="blueprint" ref={blueprint} aria-live="polite">
           <div key={index}>
             <ul className="tags">
               {current.tech.map((t) => (

@@ -11,6 +11,7 @@ import {
   FileDown,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
 
 const links = [
@@ -27,6 +28,7 @@ export default function Navbar({
 }: {
   work: { id: string; title: string }[];
 }) {
+  const pathname = usePathname();
   const [active, setActive] = useState("");
   const [query, setQuery] = useState("");
   const menu = useRef<HTMLDialogElement>(null);
@@ -83,7 +85,7 @@ export default function Navbar({
       top.disconnect();
       document.removeEventListener("keydown", keys);
     };
-  }, []);
+  }, [pathname]);
   return (
     <>
       <div id="top" />
