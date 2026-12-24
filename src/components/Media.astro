@@ -1,10 +1,28 @@
 ---
-import type {Project} from '../data/projects'
-interface Props{project:Project;detail?:boolean}
-const {project,detail=false}=Astro.props
-const src='/projects/'+project.preview.image
+import type { Project } from "../data/projects";
+interface Props {
+  project: Project;
+  detail?: boolean;
+}
+const { project, detail = false } = Astro.props;
+const src = "/projects/" + project.preview.image;
 ---
-<div class="stage" style={{'--tint':project.color,'view-transition-name':'cover-'+project.id}}>
-<img width="1320" height="850" loading={detail?'eager':'lazy'} src={src+'.webp'} srcset={src+'-small.webp 850w, '+src+'.webp 1848w'} sizes={detail?'90vw':'(max-width:700px) 90vw, 40vw'} alt={project.preview.alt}/>
-{!detail&&<small>{project.preview.credit}</small>}
+
+<div
+  class="stage"
+  style={{
+    "--tint": project.color,
+    "view-transition-name": "cover-" + project.id,
+  }}
+>
+  <img
+    width="1320"
+    height="850"
+    loading={detail ? "eager" : "lazy"}
+    src={src + ".webp"}
+    srcset={src + "-small.webp 850w, " + src + ".webp 1848w"}
+    sizes={detail ? "90vw" : "(max-width:700px) 90vw, 40vw"}
+    alt={project.preview.alt}
+  />
+  {!detail && <small>{project.preview.credit}</small>}
 </div>

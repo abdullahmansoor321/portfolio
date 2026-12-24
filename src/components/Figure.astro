@@ -1,35 +1,82 @@
 ---
-import Icon from './Icon.astro'
+import Icon from "./Icon.astro";
 ---
+
 <figure aria-label="Mathematical line studies" aria-roledescription="carousel">
-<div class="art"><img src="/form-0.webp" srcset="/form-0-small.webp 720w, /form-0.webp 1440w" sizes="(max-width:760px) 82vw, 42vw" width="1440" height="1272" alt="A trefoil knot drawn with closely spaced vermilion contours" fetchpriority="high" draggable="false"/></div>
-<figcaption><span aria-live="polite">Fig. 01　 Trefoil knot</span>
-<button class="round" aria-label="Previous drawing"><Icon name="left" size={16}/></button>
-<button class="round" aria-label="Next drawing"><Icon name="right" size={16}/></button>
-</figcaption></figure>
+  <div class="art">
+    <img
+      src="/form-0.webp"
+      srcset="/form-0-small.webp 720w, /form-0.webp 1440w"
+      sizes="(max-width:760px) 82vw, 42vw"
+      width="1440"
+      height="1272"
+      alt="A trefoil knot drawn with closely spaced vermilion contours"
+      fetchpriority="high"
+      draggable="false"
+    />
+  </div>
+  <figcaption>
+    <span aria-live="polite">Fig. 01　 Trefoil knot</span>
+    <button class="round" aria-label="Previous drawing">
+      <Icon name="left" size={16} />
+    </button>
+    <button class="round" aria-label="Next drawing">
+      <Icon name="right" size={16} />
+    </button>
+  </figcaption>
+</figure>
 <script>
-const names=['Trefoil knot','Lemniscate','Fourfold loop']
-const art=document.querySelector<HTMLElement>('.art')!
-const img=art.querySelector('img')!
-let index=0,start=0
-async function change(step:number){
- index=(index+step+names.length)%names.length
- const next=new Image(),current=index
- next.src='/form-'+current+(art.clientWidth*devicePixelRatio<=720?'-small':'')+'.webp'
- await next.decode()
- if(current!==index)return
- img.removeAttribute("srcset");img.src=next.src;img.alt=names[index]+' drawn with closely spaced vermilion contours'
- document.querySelector('figcaption span')!.textContent='Fig. 0'+(index+1)+'　 '+names[index]
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
- img.animate([{opacity:.3,transform:'scale(.89) rotate('+step*14+'deg)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.17,.8,.2,1)'})
-}
-document.querySelectorAll('figcaption button').forEach((b,i)=>b.addEventListener('click',()=>change(i?1:-1)))
-art.onpointerdown=e=>{start=e.clientX;art.setPointerCapture(e.pointerId)}
-art.onpointerup=e=>{if(art.hasPointerCapture(e.pointerId)&&Math.abs(e.clientX-start)>32)change(e.clientX>start?-1:1)}
-art.onpointermove=e=>{
- if(e.pointerType!=='mouse')return
- const box=art.getBoundingClientRect()
- art.style.setProperty('--tilt',((e.clientX-box.left)/box.width-.5)*18+'deg')
-}
-art.onpointerleave=()=>art.style.removeProperty('--tilt')
+  const names = ["Trefoil knot", "Lemniscate", "Fourfold loop"];
+  const art = document.querySelector<HTMLElement>(".art")!;
+  const img = art.querySelector("img")!;
+  let index = 0,
+    start = 0;
+  async function change(step: number) {
+    index = (index + step + names.length) % names.length;
+    const next = new Image(),
+      current = index;
+    next.src =
+      "/form-" +
+      current +
+      (art.clientWidth * devicePixelRatio <= 720 ? "-small" : "") +
+      ".webp";
+    await next.decode();
+    if (current !== index) return;
+    img.removeAttribute("srcset");
+    img.src = next.src;
+    img.alt = names[index] + " drawn with closely spaced vermilion contours";
+    document.querySelector("figcaption span")!.textContent =
+      "Fig. 0" + (index + 1) + "　 " + names[index];
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      img.animate(
+        [
+          {
+            opacity: 0.3,
+            transform: "scale(.89) rotate(" + step * 14 + "deg)",
+          },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 550, easing: "cubic-bezier(.17,.8,.2,1)" },
+      );
+  }
+  document
+    .querySelectorAll("figcaption button")
+    .forEach((b, i) => b.addEventListener("click", () => change(i ? 1 : -1)));
+  art.onpointerdown = (e) => {
+    start = e.clientX;
+    art.setPointerCapture(e.pointerId);
+  };
+  art.onpointerup = (e) => {
+    if (art.hasPointerCapture(e.pointerId) && Math.abs(e.clientX - start) > 32)
+      change(e.clientX > start ? -1 : 1);
+  };
+  art.onpointermove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const box = art.getBoundingClientRect();
+    art.style.setProperty(
+      "--tilt",
+      ((e.clientX - box.left) / box.width - 0.5) * 18 + "deg",
+    );
+  };
+  art.onpointerleave = () => art.style.removeProperty("--tilt");
 </script>
